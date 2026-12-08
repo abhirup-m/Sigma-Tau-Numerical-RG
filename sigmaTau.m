@@ -1,6 +1,6 @@
 %% Numerical RG implementation of the sigma-tau model:
 %% H = H_KE + J1 S_f.sigma_0 + J2 S_f.tau_0
-function model = sigmaTau_Maj_Spinless(RhoV2,T,J1,J2,Lambda)
+function model = sigmaTau(RhoV2,T,J1,J2,Lambda)
 	D = 1;
 	ozin = [-D; D];
 
@@ -42,38 +42,11 @@ function model = sigmaTau_Maj_Spinless(RhoV2,T,J1,J2,Lambda)
 	ZL = getsub(ZL,iOdd);
 
 	A0 = getIdentity(IL,2,Is,2,'K00*',[1 3 2]);
-	% factor of 2 ensures Hamiltonian is Sf.sigma0 and not Sf.s0
-	% HSS = (2*J1) * (...
-	% 	contract(Sf(1),'!2*',S0(1), [2 1 3 4])...
-	% 	+ contract(Sf(2),'!2*',S0(2), [2 1 3 4])...
-	% 	+ contract(Sf(3),'!2*',S0(3), [2 1 3 4])...
-	% );
-
-	% N = ceil(-2*log(T/10)/log(Lambda)) + 5;
-	% ff = doZLD(ocont,RhoV2in,Lambda,N,1);
-
-	% same significance of 2J
-	% HSC = (2*J2) * (...
-	% 	contract(Sf(1),'!2*',C0(1),[2 1 3 4])...
-	% 	+ contract(Sf(2),'!2*',C0(2),[2 1 3 4])...
-	% 	+ contract(Sf(3),'!2*',C0(3),[2 1 3 4])...
-	% );
-	%
-	% H0 = HSS + HSC;
 
 	model = struct();
-	% NRG inputs
-	% model.H0 = H0;
-	% model.H0_K00 = contract(A0,'!2*',{H0,'!13',A0}) + 1e-40*getIdentity(A0,2);
-	% model.HU = model.H0_K00;
-	% model.Hmu = 0 * model.H0_K00;
 	model.A0 = A0;
 	model.A0Bath = getIdentity(setItag('L00',getvac(Is)),2, Is,2, 'K00*',[1 3 2]);
-	% model.H0Bath = 0*getIdentity(model.A0Bath,2);
-	% model.FF = FF;
 	model.ZF = ZF;
-	% model.ff = ff;
-	% model.chainHopping = ff{1}(2:end);
 
 	model.ZL = ZL;
 
